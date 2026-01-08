@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myportal
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myportal
+  template:
+    metadata:
+      labels:
+        app: myportal
+    spec:
+      containers:
+        - name: myportal
+          image: stumna/nuermap:1.2
+          ports:
+            - containerPort: 8000
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: myportal-svc
+spec:
+  type: LoadBalancer
+  selector:
+    app: myportal
+  ports:
+    - port: 80
+      targetPort: 8000
+
